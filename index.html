@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> 🟫 my fav food !! 🍕</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+  body {
+    font-family: 'Press Start 2P', cursive;
+    background: #fff2e6;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    color: #a83232;
+  }
+
+  .pizza-header, .pizza-footer {
+    width: 100%;
+    height: 100px;
+    background-image: url('https://i.pinimg.com/736x/db/ea/a5/dbeaa58b2e18344d10dcc3d29f78e2fb.jpg');
+    background-size: cover;
+    background-repeat: repeat-x;
+    background-position: 0 50%;
+  }
+
+  .pizza-header {
+    animation: scrollPizza 20s linear infinite;
+  }
+
+  .pizza-footer {
+    animation: scrollPizzaReverse 25s linear infinite;
+  }
+
+  @keyframes scrollPizza {
+    from { background-position-x: 0; }
+    to { background-position-x: 1000px; }
+  }
+
+  @keyframes scrollPizzaReverse {
+    from { background-position-x: 0; }
+    to { background-position-x: -1000px; }
+  }
+
+  .overlay-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 30px;
+    background: rgba(100, 100, 100, 0.5);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .content {
+    min-height: calc(100vh - 200px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 40px;
+    margin: 20px 0;
+    color: #ffcc00;
+    text-shadow: 2px 2px #a83232;
+    animation: bounceTitle 2s infinite;
+  }
+
+  @keyframes bounceTitle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  h2 {
+    font-size: 16px;
+    margin: 0 0 20px 0;
+    color: #d94f00;
+    text-shadow: 1px 1px #fff5cc;
+    animation: floatSubtitle 3s infinite alternate;
+  }
+
+  @keyframes floatSubtitle {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-8px); }
+  }
+
+  #intro, #recipe {
+    background: #ffe6b3;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 5px 5px 0px #d94f00;
+    transition: transform 0.5s, opacity 0.5s;
+    z-index: 5;
+    position: relative;
+  }
+
+  #recipe {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #a83232;
+    position: relative;
+  }
+
+  button {
+    padding: 10px 20px;
+    background: #ffcc00;
+    color: #a83232;
+    border: 3px solid #a83232;
+    border-radius: 8px;
+    font-family: 'Press Start 2P', cursive;
+    cursor: pointer;
+    font-size: 12px;
+    margin-top: 20px;
+    transition: all 0.2s ease;
+  }
+
+  button:hover {
+    background: #ffd633;
+    transform: scale(1.1);
+  }
+
+  .emoji {
+    font-size: 20px;
+    margin: 0 3px;
+    display: inline-block;
+    animation: floatPizza 2s infinite alternate;
+  }
+
+  @keyframes floatPizza {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(15deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="pizza-header"></div>
+
+<div class="content">
+  <h1>🍕 my fav food is :: pizza !!  🍕</h1>
+  <h2> click below to see the ingredients and how to prepare it !! 🤍 </h2>
+
+  <div id="intro">
+    <button id="showRecipe">SHOW INGREDIENTS & RECIPE </button>
+  </div>
+
+  <div id="recipe" style="display:none;">
+    <p><span class="emoji">🍕</span><strong>Ingredients:</strong> Dough, tomato sauce, cheese, and pepperoni !! [ optional : mushrooms, veggies ] <span class="emoji">🧀</span></p>
+    <p><span class="emoji">🔥</span><strong> how to prepare ::</strong> spread sauce on dough, add cheese & toppings, bake at 220°C for 12-15 minutes <span class="emoji">🍄</span></p>
+    <button id="goBack">GO BACK</button>
+  </div>
+</div>
+
+<div class="pizza-footer"></div>
+<div class="overlay-footer">made by caelyn , 8E !! :3 </div>
+
+<script>
+const showBtn = document.getElementById('showRecipe');
+const goBackBtn = document.getElementById('goBack');
+const intro = document.getElementById('intro');
+const recipe = document.getElementById('recipe');
+
+showBtn.addEventListener('click', () => {
+  intro.style.display = 'none';
+  recipe.style.display = 'block';
+  recipe.style.transform = 'translateX(0)';
+  recipe.style.opacity = '1';
+  document.body.style.background = '#fff5e6';
+});
+
+goBackBtn.addEventListener('click', () => {
+  recipe.style.transform = 'translateX(100%)';
+  recipe.style.opacity = '0';
+  setTimeout(() => {
+    recipe.style.display = 'none';
+    intro.style.display = 'block';
+  }, 500);
+  document.body.style.background = '#fff2e6';
+});
+</script>
+
+</body>
+</html>
